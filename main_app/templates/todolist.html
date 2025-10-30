@@ -1,0 +1,96 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Todo List — Bootstrap 5 (No JavaScript)</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link href="{% static 'style.css' %}" rel="stylesheet">
+
+</head>
+
+<body>
+
+  <div class="card todo-card">
+    <div class="todo-header d-flex justify-content-between align-items-start">
+      <div>
+        <h4 class="todo-title">My Todo List</h4>
+        <div class="small-muted">A clean Bootstrap 5 design. No JavaScript used.</div>
+      </div>
+      <div class="text-end">
+        <div class="small-muted">Today • <strong id="date"><!-- static date: update manually --></strong></div>
+      </div>
+    </div>
+
+    <div class="card-body">
+      <!-- Input area (visual only) -->
+      <!-- Without JavaScript the "Add" button cannot dynamically append items. Use this input as a visual helper or edit the HTML to add tasks. -->
+      <div style="text-align: right;">
+        <a href="{% url 'task-create' %}">Create New Task</a>
+
+      </div>
+
+
+      <!-- List: static items. Duplicate an <li> manually to add more items. -->
+      <ul class="list-group">
+        <!-- Example task item -->
+
+        {% for x in todolist %}
+        <li class="list-group-item">
+          <input class="form-check-input task-checkbox" type="checkbox" id="task1">
+          <div class="task-content d-flex flex-column task-text">
+            <div contenteditable="true" aria-label="Task 1">{{ x.task_name }}</div>
+            <div class="small-muted">Due: <span></span> • Priority: Medium</div>
+          </div>
+          <div class="ms-3 text-nowrap">
+            <button><a href="{% url 'task-delete' x.pk %}">Delete</a></button>
+            <button><a href="{% url 'task_update' x.pk %}">update</a></button>
+
+          </div>
+        </li>
+        {% endfor %}
+
+
+
+
+
+        <!-- Empty state example (hide the above items to show this) -->
+        <!--
+      <li class="list-group-item empty-state">
+        No tasks yet — edit this HTML or duplicate an <li> to create tasks.
+      </li>
+      -->
+      </ul>
+
+      <div class="d-flex justify-content-between align-items-center mt-3 small-muted">
+        <div>Tip: You can edit task text inline — click a task to change it.</div>
+        <div>To add new tasks edit the HTML and duplicate an existing <code>&lt;li class="list-group-item"&gt;</code>.
+        </div>
+      </div>
+    </div>
+
+    <div class="card-footer text-muted small text-center">
+      Built with Bootstrap 5 • No JavaScript
+    </div>
+  </div>
+
+  <!--
+Notes:
+- This file intentionally contains NO JavaScript. For true dynamic "Add" / "Remove" behavior you need at least a few lines of JS or a backend.
+- Inline editing is provided via contenteditable (works in modern browsers). Changes are not persisted after page reload without JS or a server.
+- To add tasks: duplicate an existing <li class="list-group-item"> block and update its content.
+-->
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+
+
+</body>
+
+</html>
